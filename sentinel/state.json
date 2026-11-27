@@ -9,8 +9,9 @@
    "since": "2026-11-27T10:25:52.934Z"
   },
   "singokay": {
-   "up": true,
-   "since": "2026-11-27T10:25:52.934Z"
+   "up": false,
+   "since": "2026-11-27T10:30:06.823Z",
+   "err": "返回 HTTP 404"
   },
   "enoogh": {
    "up": false,
@@ -37,6 +38,12 @@
    "name": "一诺 enoogh.com",
    "start": "2026-11-27T10:25:52.934Z",
    "err": "连不上（ERR_TLS_CERT_ALTNAME_INVALID）"
+  },
+  {
+   "id": "singokay",
+   "name": "唱准了 singokay.com",
+   "start": "2026-11-27T10:30:06.823Z",
+   "err": "返回 HTTP 404"
   }
  ]
 }
