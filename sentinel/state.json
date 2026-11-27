@@ -9,9 +9,8 @@
    "since": "2026-11-27T10:25:52.934Z"
   },
   "singokay": {
-   "up": false,
-   "since": "2026-11-27T10:30:06.823Z",
-   "err": "返回 HTTP 404"
+   "up": true,
+   "since": "2026-11-27T10:31:00.484Z"
   },
   "enoogh": {
    "up": false,
@@ -43,7 +42,9 @@
    "id": "singokay",
    "name": "唱准了 singokay.com",
    "start": "2026-11-27T10:30:06.823Z",
-   "err": "返回 HTTP 404"
+   "err": "返回 HTTP 404",
+   "end": "2026-11-27T10:31:00.484Z",
+   "minutes": 1
   }
  ]
 }
