@@ -58,7 +58,7 @@ async function push(title, msg, { priority = "default", tags = "" } = {}) {
 
 // ---- 家里电脑掉线会影响的定时任务 ----
 function tasksAhead(now, withinMin) {
-  return CFG.homeTasks.filter(t => t.days.includes(now.wd)).map(t => { const [h, m] = t.time.split(":").map(Number); return Object.assign({}, t, { left: h * 60 + m - now.mins }); })
+  return CFG.homeTasks.filter(t => t.days.includes(now.wd) && (!t.dom || +now.date.slice(8) === t.dom)).map(t => { const [h, m] = t.time.split(":").map(Number); return Object.assign({}, t, { left: h * 60 + m - now.mins }); })
     .filter(t => t.left > 0 && t.left <= withinMin).sort((a, b) => a.left - b.left);
 }
 const affectLine = (now, within) => { const L = tasksAhead(now, within); return L.length ? "\n今天会跑不成：" + L.map(t => `${ampm(t.time)} 的 ${t.name}`).join("、") + "。" : ""; };

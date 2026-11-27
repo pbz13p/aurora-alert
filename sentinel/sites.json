@@ -1,26 +1,153 @@
 {
   "note": "全站哨兵检查清单。每项只发只读 GET 请求；连试 2 次都失败才算挂了。expect：text=页面里必须有这几个字，json=返回 JSON 且有这个字段，status=只看返回码。",
   "sites": [
-    { "id": "howzu", "name": "好租 howzu.com.au", "url": "https://howzu.com.au/", "expect": { "text": "在租" }, "timeout": 20,
-      "fix": "看 GitHub Pages 是否在构建（pbz13p/howzu → Actions），或 Cloudflare 有没有报错。" },
-    { "id": "howzu-db", "name": "好租房源数据库（Supabase）", "url": "https://ltnugqlrixophjxoloym.supabase.co/rest/v1/listings?select=id&status=eq.live&limit=1",
-      "headers": { "apikey": "sb_publishable_G8x4RS0ecXmD1YPFFwqDFg_eYBOu1GK" }, "expect": { "jsonArray": true }, "timeout": 20,
-      "fix": "租房页的房源会加载不出来。打开 supabase.com 看项目是不是被暂停（免费版长时间没人用会暂停），点 Restore。" },
-    { "id": "singokay", "name": "唱准了 singokay.com", "url": "https://singokay.com/", "expect": { "text": "唱准了" }, "timeout": 20,
-      "fix": "看 pbz13p/sing-coach 的 GitHub Pages 设置和域名。" },
-    { "id": "enoogh", "name": "一诺 enoogh.com", "url": "https://enoogh.com/", "expect": { "text": "一诺" }, "timeout": 20,
-      "fix": "看 pbz13p/enoogh 的 GitHub Pages 设置和域名。" },
-    { "id": "sunset", "name": "看日落 sunsetseats.net", "url": "https://sunsetseats.net/api/stats?spot=all", "expect": { "jsonOk": true }, "timeout": 20,
-      "fix": "Cloudflare Workers 出问题：登录 dash.cloudflare.com → Workers → sunset-seats 看报错。" },
-    { "id": "mahjong", "name": "麻将 zimowoo.com", "url": "https://zimowoo.com/health", "expect": { "text": "ok" }, "timeout": 20, "homePc": true,
-      "fix": "麻将服务器在家里电脑上：看电脑是否睡眠、麻将的黑色窗口是否开着（deploy/restart.bat 可以重启）。" },
-    { "id": "earwise", "name": "慧听 tingowl.com（也代表家里电脑）", "url": "https://tingowl.com/version", "expect": { "jsonKey": "code" }, "timeout": 25, "homePc": true,
-      "fix": "家里电脑或慧听服务器掉线了：看电脑是否睡眠、start_app 窗口是否开着。" }
+    {
+      "id": "howzu",
+      "name": "好租 howzu.com.au",
+      "url": "https://howzu.com.au/",
+      "expect": {
+        "text": "在租"
+      },
+      "timeout": 20,
+      "fix": "看 GitHub Pages 是否在构建（pbz13p/howzu → Actions），或 Cloudflare 有没有报错。"
+    },
+    {
+      "id": "howzu-db",
+      "name": "好租房源数据库（Supabase）",
+      "url": "https://ltnugqlrixophjxoloym.supabase.co/rest/v1/listings?select=id&status=eq.live&limit=1",
+      "headers": {
+        "apikey": "sb_publishable_G8x4RS0ecXmD1YPFFwqDFg_eYBOu1GK"
+      },
+      "expect": {
+        "jsonArray": true
+      },
+      "timeout": 20,
+      "fix": "租房页的房源会加载不出来。打开 supabase.com 看项目是不是被暂停（免费版长时间没人用会暂停），点 Restore。"
+    },
+    {
+      "id": "singokay",
+      "name": "唱准了 singokay.com",
+      "url": "https://singokay.com/",
+      "expect": {
+        "text": "唱准了"
+      },
+      "timeout": 20,
+      "fix": "看 pbz13p/sing-coach 的 GitHub Pages 设置和域名。"
+    },
+    {
+      "id": "enoogh",
+      "name": "一诺 enoogh.com",
+      "url": "https://enoogh.com/",
+      "expect": {
+        "text": "一诺"
+      },
+      "timeout": 20,
+      "fix": "看 pbz13p/enoogh 的 GitHub Pages 设置和域名。"
+    },
+    {
+      "id": "sunset",
+      "name": "看日落 sunsetseats.net",
+      "url": "https://sunsetseats.net/api/stats?spot=all",
+      "expect": {
+        "jsonOk": true
+      },
+      "timeout": 20,
+      "fix": "Cloudflare Workers 出问题：登录 dash.cloudflare.com → Workers → sunset-seats 看报错。"
+    },
+    {
+      "id": "mahjong",
+      "name": "麻将 zimowoo.com",
+      "url": "https://zimowoo.com/health",
+      "expect": {
+        "text": "ok"
+      },
+      "timeout": 20,
+      "homePc": true,
+      "fix": "麻将服务器在家里电脑上：看电脑是否睡眠、麻将的黑色窗口是否开着（deploy/restart.bat 可以重启）。"
+    },
+    {
+      "id": "earwise",
+      "name": "慧听 tingowl.com（也代表家里电脑）",
+      "url": "https://tingowl.com/version",
+      "expect": {
+        "jsonKey": "code"
+      },
+      "timeout": 25,
+      "homePc": true,
+      "fix": "家里电脑或慧听服务器掉线了：看电脑是否睡眠、start_app 窗口是否开着。"
+    }
   ],
   "homeTasks": [
-    { "name": "Cendant 收件箱", "time": "12:41", "days": [1, 2, 3, 4, 5] },
-    { "name": "Cendant Outbox", "time": "16:18", "days": [1, 2, 3, 4, 5] },
-    { "name": "周四付款准备", "time": "15:44", "days": [4] },
-    { "name": "慧听每日测试", "time": "14:07", "days": [0, 1, 2, 3, 4, 5, 6] }
-  ]
+    {
+      "name": "Cendant 收件箱",
+      "time": "12:41",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Cendant Outbox",
+      "time": "16:18",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "周四付款准备",
+      "time": "15:44",
+      "days": [
+        4
+      ]
+    },
+    {
+      "name": "周五最终对账",
+      "time": "09:31",
+      "days": [
+        5
+      ]
+    },
+    {
+      "name": "Cendant 月底结账",
+      "time": "14:23",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dom": 28
+    },
+    {
+      "name": "KDP 周销量",
+      "time": "18:37",
+      "days": [
+        1
+      ]
+    },
+    {
+      "name": "慧听每日测试",
+      "time": "14:07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "homeTasksNote": "这些定时任务要用家里电脑（Chrome 或慧听服务器）。时间是墨尔本时间，days 0=周日；dom=只在每月几号跑。改了定时任务时间要同步改这里。"
 }
