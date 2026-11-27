@@ -1,0 +1,46 @@
+name: sentinel
+# 全站哨兵：每 30 分钟查一遍所有网站和家里电脑；出问题 / 恢复推到手机（ntfy，主题名在 Secrets 的 NTFY_TOPIC，和极光提醒同一个）。
+# 只读 GET，不调 Claude、不花钱。GitHub 的定时任务高峰期可能晚几分钟到十几分钟才开跑。
+on:
+  schedule:
+    - cron: "11,41 * * * *"   # 每 30 分钟（避开整点高峰）
+    - cron: "7 21 * * 6"      # 周报：墨尔本周日早上 8:07（夏令时；冬令时是 7:07）
+  workflow_dispatch:
+    inputs:
+      mode: { description: "check / weekly", default: "check" }
+      break: { description: "演练：填一个站点 id（如 enoogh），这次把它的网址故意改错", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: sentinel
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 取回本周统计
+        uses: actions/cache/restore@v4
+        with: { path: sentinel/stats.json, key: "sentinel-stats-${{ github.run_id }}", restore-keys: "sentinel-stats-" }
+      - name: 检查
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BREAK: ${{ github.event.inputs.break }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          [ "${{ github.event.schedule }}" = "7 21 * * 6" ] && MODE=weekly
+          node sentinel/check.js "${MODE:-check}"
+      - name: 存本周统计
+        if: always()
+        uses: actions/cache/save@v4
+        with: { path: sentinel/stats.json, key: "sentinel-stats-${{ github.run_id }}" }
+      - name: 状态变了才提交
+        run: |
+          git config user.name "sentinel-bot"; git config user.email "sentinel-bot@users.noreply.github.com"
+          git add sentinel/state.json
+          git diff --cached --quiet && echo "状态没变，不提交" && exit 0
+          git commit -qm "sentinel state [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
